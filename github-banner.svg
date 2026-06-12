@@ -1,0 +1,120 @@
+<svg width="1000" height="320" viewBox="0 0 1000 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Animated headline gradient -->
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d4ff">
+        <animate attributeName="stop-color" values="#00d4ff;#a855f7;#ff4ecd;#00d4ff" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#a855f7">
+        <animate attributeName="stop-color" values="#a855f7;#ff4ecd;#00d4ff;#a855f7" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#ff4ecd">
+        <animate attributeName="stop-color" values="#ff4ecd;#00d4ff;#a855f7;#ff4ecd" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <radialGradient id="glowL" cx="15%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="88%" cy="85%" r="60%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#ff4ecd" stop-opacity="0"/>
+    </linearGradient>
+
+    <style>
+      .grid { stroke: #1f2a44; stroke-width: 1; opacity: 0.35; }
+      .name { font: 800 64px 'Segoe UI', Arial, sans-serif; letter-spacing: 4px; }
+      .sub  { font: 500 22px 'Consolas', 'Courier New', monospace; fill: #9ae6ff; letter-spacing: 2px; }
+      .tag  { font: 400 15px 'Consolas', 'Courier New', monospace; fill: #6b7da3; }
+      .node { fill: #00d4ff; }
+      .edge { stroke: #3b4d77; stroke-width: 1.2; }
+      .cursor { animation: blink 1s steps(1) infinite; fill: #00d4ff; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .float1 { animation: drift 7s ease-in-out infinite; }
+      .float2 { animation: drift 9s ease-in-out infinite reverse; }
+      .float3 { animation: drift 11s ease-in-out infinite; }
+      @keyframes drift { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-14px); } }
+      .pulse { animation: pulse 3s ease-in-out infinite; }
+      .pulse2 { animation: pulse 3s ease-in-out 1.5s infinite; }
+      @keyframes pulse { 0%,100% { opacity: 0.4; r: 3; } 50% { opacity: 1; } }
+      .dash { stroke-dasharray: 6 8; animation: flow 2.5s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -56; } }
+      .typing { overflow: hidden; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="320" rx="16" fill="#0a0e1a"/>
+  <rect width="1000" height="320" rx="16" fill="url(#glowL)"/>
+  <rect width="1000" height="320" rx="16" fill="url(#glowR)"/>
+
+  <!-- Grid -->
+  <g class="grid">
+    <path d="M0 80 H1000 M0 160 H1000 M0 240 H1000"/>
+    <path d="M125 0 V320 M250 0 V320 M375 0 V320 M500 0 V320 M625 0 V320 M750 0 V320 M875 0 V320"/>
+  </g>
+
+  <!-- Neural network (right side) -->
+  <g class="float2">
+    <g class="edge dash">
+      <path d="M790 90 L860 140 M790 90 L880 70 M790 190 L860 140 M790 190 L880 230 M860 140 L930 110 M860 140 L930 180 M880 70 L930 110 M880 230 L930 180" fill="none" stroke="#3b4d77"/>
+    </g>
+    <circle class="node pulse"  cx="790" cy="90"  r="5"/>
+    <circle class="node pulse2" cx="790" cy="190" r="5"/>
+    <circle class="node pulse2" cx="860" cy="140" r="6" fill="#a855f7"/>
+    <circle class="node pulse"  cx="880" cy="70"  r="4" fill="#ff4ecd"/>
+    <circle class="node pulse"  cx="880" cy="230" r="4" fill="#ff4ecd"/>
+    <circle class="node pulse2" cx="930" cy="110" r="5"/>
+    <circle class="node pulse"  cx="930" cy="180" r="5" fill="#a855f7"/>
+  </g>
+
+  <!-- Floating particles -->
+  <g>
+    <circle class="float1" cx="80"  cy="60"  r="3" fill="#00d4ff" opacity="0.8"/>
+    <circle class="float2" cx="160" cy="250" r="2.5" fill="#a855f7" opacity="0.7"/>
+    <circle class="float3" cx="640" cy="60"  r="3" fill="#ff4ecd" opacity="0.7"/>
+    <circle class="float1" cx="700" cy="270" r="2" fill="#00d4ff" opacity="0.6"/>
+    <circle class="float3" cx="60"  cy="200" r="2" fill="#ff4ecd" opacity="0.6"/>
+    <circle class="float2" cx="540" cy="40"  r="2.5" fill="#a855f7" opacity="0.7"/>
+  </g>
+
+  <!-- Decorative brackets -->
+  <text x="62" y="120" class="tag" font-size="40" fill="#2dd4bf" opacity="0.5">&#123;</text>
+  <text x="618" y="225" class="tag" font-size="40" fill="#a855f7" opacity="0.5">&#125;</text>
+
+  <!-- Headline -->
+  <text x="110" y="155" class="name" fill="url(#nameGrad)" filter="url(#softGlow)">RAKSHITHA</text>
+
+  <!-- Typed subtitle -->
+  <g>
+    <text x="112" y="200" class="sub">&gt; AI / ML Enthusiast<tspan class="cursor">_</tspan></text>
+    <rect x="112" y="180" width="320" height="28" fill="#0a0e1a">
+      <animate attributeName="width" values="320;0" dur="2.5s" begin="0.4s" fill="freeze" calcMode="discrete"
+        keyTimes="0;1"/>
+      <animate attributeName="width" values="320;300;280;255;230;205;185;160;135;110;85;60;35;0" dur="2.2s" begin="0.4s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Tagline -->
+  <text x="112" y="240" class="tag">building intelligent things &#8226; turning data into decisions</text>
+
+  <!-- Animated underline -->
+  <rect x="110" y="252" width="440" height="2" fill="url(#lineGrad)" rx="1">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite"/>
+  </rect>
+</svg>
